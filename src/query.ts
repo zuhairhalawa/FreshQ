@@ -18,8 +18,15 @@ const ORG_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 
 export const MAX_SCOPES = 30;
 
+/** Removes trailing "/" in linear time; the regex /\/+$/ backtracks quadratically on a long run of "/". */
+function stripTrailingSlashes(s: string): string {
+  let end = s.length;
+  while (end > 0 && s.charCodeAt(end - 1) === 0x2f) end--;
+  return s.slice(0, end);
+}
+
 export function validateRepo(value: string): string {
-  const v = value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "");
+  const v = stripTrailingSlashes(value.trim().replace(/^https?:\/\/github\.com\//i, ""));
   if (!REPO_RE.test(v)) {
     throw new FreshQError("usage", `Invalid --repo "${value}".`, "Use the form owner/name, e.g. vercel/next.js.");
   }

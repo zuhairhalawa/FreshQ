@@ -85,6 +85,16 @@ test("repo and org validation", () => {
   }
 });
 
+test("repo validation strips trailing slashes in linear time", () => {
+  assert.equal(validateRepo("vercel/next.js///"), "vercel/next.js");
+  // A long run of "/" that does not end the string made /\/+$/ backtrack quadratically (about 4 s for 100,000).
+  const value = `a${"/".repeat(100_000)}b`;
+  const start = performance.now();
+  assert.throws(() => validateRepo(value), (e: unknown) => e instanceof FreshQError && e.kind === "usage");
+  const ms = performance.now() - start;
+  assert.ok(ms < 1000, `validateRepo took ${Math.round(ms)} ms`);
+});
+
 test("too many scopes is a usage error", () => {
   const repos = Array.from({ length: 31 }, (_, i) => `o/r${i}`);
   assert.throws(() => buildSearchQuery({ fromMs: NOW - HOUR, toMs: NOW, variant: null, zeroComments: false, repos, orgs: [], terms: [] }), FreshQError);
