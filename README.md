@@ -226,14 +226,22 @@ A token with no special scopes is enough for public discussions. See [SECURITY.m
 ## Development
 
 ```sh
-npm install
+npm ci
 npm test                  # unit tests (no network)
+npm run coverage          # unit tests with coverage (no threshold)
 npm run build
 npm run test:integration  # live, read-only checks against the real GitHub API (needs gh auth)
 npm run verify:package    # npm pack -> install into a temp project -> run the installed binary
 ```
 
 Source layout: `src/query.ts` (verified search qualifiers), `src/client.ts` (time-slicing, pagination, parsing), `src/transport.ts` (gh / HTTPS), `src/format.ts` (output), `src/cli.ts` (orchestration and exit codes).
+
+## Contributing and security
+
+- How to report a bug or a wrong result, set up a development checkout, and what a pull request needs:
+  [CONTRIBUTING.md](CONTRIBUTING.md). Behaviour changes need a test.
+- Security problems in FreshQ itself: [SECURITY.md](SECURITY.md). Please do not open a public issue.
+- Changes are recorded in [CHANGELOG.md](CHANGELOG.md); releases are described in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## License
 
