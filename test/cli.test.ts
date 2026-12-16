@@ -143,7 +143,7 @@ test("terminal-injection: ANSI/OSC escapes and control characters in titles are 
 });
 
 test("terminal-injection: zero-width characters, bidi overrides and isolates are neutralised", () => {
-  const invisible = ["\u200b", "\u200e", "\u200f", "\u202a", "\u202b", "\u202c", "\u202d", "\u202e", "\u2066", "\u2067", "\u2068", "\u2069"];
+  const invisible = ["\u061c", "\u200b", "\u200e", "\u200f", "\u202a", "\u202b", "\u202c", "\u202d", "\u202e", "\u2066", "\u2067", "\u2068", "\u2069"];
   for (const ch of invisible) {
     const clean = sanitizeForTerminal(`safe${ch}title`);
     assert.ok(!clean.includes(ch), `U+${ch.codePointAt(0)?.toString(16).toUpperCase()} removed`);

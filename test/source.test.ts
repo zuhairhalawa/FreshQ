@@ -20,7 +20,7 @@ function sources(dir: string): string[] {
 test("source files contain no literal zero-width or bidirectional control characters", () => {
   // Invisible characters make code display differently from how it runs ("Trojan Source").
   // Write them as \u escapes instead.
-  const invisible = /[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/;
+  const invisible = /[\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/;
   const files = [...sources(join(root, "src")), ...sources(join(root, "test")), ...sources(join(root, "scripts"))];
   assert.ok(files.length > 0, "found source files");
   const offending = files.filter((f) => invisible.test(readFileSync(f, "utf8"))).map((f) => relative(root, f));
