@@ -12,7 +12,7 @@
   "bin": { "freshq": "dist/bin.js" },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
   "engines": { "node": ">=20" },
   "scripts": {
     "clean": "node scripts/clean.mjs",
@@ -20,6 +20,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "pretest": "node scripts/clean.mjs .test-build && tsc -p tsconfig.json",
     "test": "node scripts/run-tests.mjs",
+    "precoverage": "node scripts/clean.mjs .test-build coverage && tsc -p tsconfig.json",
+    "coverage": "node scripts/run-tests.mjs --coverage",
     "test:integration": "node scripts/integration.mjs",
     "verify:package": "node scripts/verify-package.mjs",
     "prepack": "npm run build"

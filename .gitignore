@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .test-build/
+coverage/
 *.tgz
 .env
 .env.*
