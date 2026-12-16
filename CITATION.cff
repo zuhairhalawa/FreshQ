@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: FreshQ
+abstract: >-
+  Read-only command-line tool that finds GitHub Discussions created within a recent time window
+  that have no accepted answer or no comments, newest first. It slices the search window by
+  creation time to work around the 1,000-result cap of GitHub's discussion search and re-checks
+  every filter on the client.
+authors:
+  - family-names: Halawa
+    given-names: Zuhair
+repository-code: "https://github.com/zuhairhalawa/FreshQ"
+url: "https://github.com/zuhairhalawa/FreshQ"
+license: MIT
+version: 0.1.1
+date-released: "2026-10-26"
+keywords:
+  - GitHub Discussions
+  - GraphQL
+  - command-line tool
+  - open source maintenance
