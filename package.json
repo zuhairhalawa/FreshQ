@@ -20,6 +20,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "pretest": "node scripts/clean.mjs .test-build && tsc -p tsconfig.json",
     "test": "node scripts/run-tests.mjs",
+    "precoverage": "node scripts/clean.mjs .test-build coverage && tsc -p tsconfig.json",
+    "coverage": "node scripts/run-tests.mjs --coverage",
     "test:integration": "node scripts/integration.mjs",
     "verify:package": "node scripts/verify-package.mjs",
     "prepack": "npm run build"

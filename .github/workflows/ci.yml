@@ -35,6 +35,25 @@ jobs:
       - name: Verify the packed package installs and runs outside the repo
         run: npm run verify:package
 
+  coverage:
+    # Coverage is measured and reported in the run summary, not gated: there is no threshold to tune.
+    name: Test coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run coverage
+      - name: Add the coverage totals to the run summary
+        shell: bash
+        run: node scripts/coverage-summary.mjs >> "$GITHUB_STEP_SUMMARY"
+
   live:
     # Read-only smoke test against the real GitHub API using the workflow's own short-lived token.
     name: Live API smoke test (informational)
