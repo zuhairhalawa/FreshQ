@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Validating a `--repo` value (also `buildSearchQuery` in the library API) took quadratic time when the value contained
+  a long run of `/` that did not end the string: about 4 seconds for 100,000 slashes. Trailing slashes are now
+  removed in linear time. Reported by CodeQL (`js/polynomial-redos`).
+
 ### Added
 
 - `npm run coverage`: runs the unit tests with Node's built-in coverage and writes `coverage/lcov.info`. CI reports
