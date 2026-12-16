@@ -21,6 +21,11 @@ All notable changes to this project are documented here. The format follows
 - `SECURITY.md` states which versions receive security fixes.
 - The npm package now includes `CHANGELOG.md`.
 - README: animated terminal demo and its text transcript (captured with 0.1.1 on 2026-10-27).
+- The terminal sanitizer writes the zero-width and bidirectional control characters it removes as `\u` escapes
+  instead of literal invisible characters, and a test rejects such literal characters in `src/`, `test/` and
+  `scripts/`.
+- The terminal sanitizer also removes U+061C (ARABIC LETTER MARK), so it covers every Unicode bidirectional control
+  character.
 
 ## [0.1.1] - 2026-10-26
 

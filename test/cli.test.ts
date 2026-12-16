@@ -135,11 +135,22 @@ test("unexpected errors never echo a token", async () => {
 // ---------------------------------------------------------------------------------- formatting
 
 test("terminal-injection: ANSI/OSC escapes and control characters in titles are neutralised", () => {
-  const evil = "Hello\u001b[2J\u001b[31mred\u001b]0;pwned\u0007‮evil\r\nline2\u0000";
+  const evil = "Hello\u001b[2J\u001b[31mred\u001b]0;pwned\u0007\u202eevil\r\nline2\u0000";
   const clean = sanitizeForTerminal(evil);
-  assert.doesNotMatch(clean, /[\u0000-\u001f\u007f‮]/);
+  assert.doesNotMatch(clean, /[\u0000-\u001f\u007f\u202e]/);
   assert.ok(clean.startsWith("Hello"));
   assert.ok(!clean.includes("pwned"), "OSC payload removed");
+});
+
+test("terminal-injection: zero-width characters, bidi overrides and isolates are neutralised", () => {
+  const invisible = ["\u061c", "\u200b", "\u200e", "\u200f", "\u202a", "\u202b", "\u202c", "\u202d", "\u202e", "\u2066", "\u2067", "\u2068", "\u2069"];
+  for (const ch of invisible) {
+    const clean = sanitizeForTerminal(`safe${ch}title`);
+    assert.ok(!clean.includes(ch), `U+${ch.codePointAt(0)?.toString(16).toUpperCase()} removed`);
+    assert.equal(clean, "safe title");
+  }
+  // Ordinary non-ASCII text is kept.
+  assert.equal(sanitizeForTerminal("Zitat zu Folge #313: naïve 文档"), "Zitat zu Folge #313: naïve 文档");
 });
 
 test("human output sanitizes titles and repo names", () => {
